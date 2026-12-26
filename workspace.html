@@ -16,8 +16,8 @@
 <section id="portal" class="view hide"><div class="panel"><h2 class="gold">Client Portal</h2><p class="muted">Your account displays only the records assigned to your authenticated user.</p><div class="grid"><div><div class="muted">My Projects</div><div class="stat" id="myProjectCount">0</div></div><div><div class="muted">My Invoices</div><div class="stat" id="myInvoiceCount">0</div></div><div><div class="muted">My Quotations</div><div class="stat" id="myQuoteCount">0</div></div></div></div><div class="panel tablewrap"><h3 class="gold">My Projects</h3><table><thead><tr><th>Project</th><th>Status</th><th>Due date</th></tr></thead><tbody id="myProjects"></tbody></table><h3 class="gold">My Billing</h3><table><thead><tr><th>Number</th><th>Total</th><th>Status</th></tr></thead><tbody id="myBilling"></tbody></table></div></section>
 </div><p id="toast" class="muted"></p></main>
 <script>
-const SUPABASE_URL='https://cwhehtyeiuzwfevbqgqv.supabase.co';
-const SUPABASE_KEY='sb_publishable_gdqyc-kbHkJrC44sle_eyw_EWHhGyHS';
+const SUPABASE_URL='https://kswwypfgjvmdvpldsjkl.supabase.co';
+const SUPABASE_KEY='sb_publishable_SCcNYH4BCWNnvw52ZWSZWQ_7pjGNUt-';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let user=null,role='client',editingLead=null;
 const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2}), say=t=>$('toast').textContent=t;
