@@ -32,8 +32,8 @@ document.getElementById('enquiryForm').addEventListener('submit',async function(
  const button=this.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Submitting...';
  let saved=false;
  try{
-  const response=await fetch(WEBNEXA_SUPABASE_URL+'/rest/v1/leads',{method:'POST',headers:{'Content-Type':'application/json','apikey':WEBNEXA_SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+WEBNEXA_SUPABASE_PUBLISHABLE_KEY,'Prefer':'return=minimal'},body:JSON.stringify(payload)});
-  if(!response.ok) throw new Error('Lead save failed: '+response.status);
+  const response=await fetch(WEBNEXA_SUPABASE_URL+'/rest/v1/leads',{method:'POST',headers:{'Content-Type':'application/json','apikey':WEBNEXA_SUPABASE_PUBLISHABLE_KEY,'Prefer':'return=minimal'},body:JSON.stringify(payload)});
+  if(!response.ok){const detail=await response.text();throw new Error('Lead save failed: '+response.status+' '+detail);}
   saved=true;
  }catch(error){console.error(error);}
   button.disabled=false;button.textContent='Send Enquiry on WhatsApp';
