@@ -9,6 +9,17 @@
 </style></head>
 <body><main class="wrap">
 <header class="top"><div><div class="brand">WEBNEXA DIGITAL STUDIO</div><h1>Admin Outreach Panel</h1><div class="hint">Personalised WhatsApp enquiry outreach</div></div><a class="btn secondary" href="index.html">View Website</a></header>
+<section class="panel"><h2>1. Select saved lead</h2>
+<label for="savedLead">Choose a lead to load details</label>
+<select id="savedLead"><option value="">— Select a customer —</option>
+<option value="0">Indian Restaurants — Nagpur</option>
+<option value="1">LaRouge – Designer Boutique — Thane</option>
+<option value="2">Prarambh Coaching Institutes — Solapur</option>
+<option value="3">Property Market India — Pune</option>
+<option value="4">Phoenix Innovative Healthcare Manufacturers — Navi Mumbai</option>
+<option value="5">Navkar Travels Pvt Ltd — Mumbai</option>
+<option value="6">JazaBella Design Studio — Pune</option>
+</select><p class="hint">Select a saved lead to fill the customer and contact fields. Review the number before opening WhatsApp.</p></section>
 <section class="panel"><h2>1. Customer details</h2>
 <div class="grid"><div><label for="name">Customer name *</label><input id="name" placeholder="e.g. Rahul" autocomplete="off"></div><div><label for="phone">WhatsApp number with country code *</label><input id="phone" inputmode="tel" placeholder="e.g. 919876543210"></div></div>
 <label for="business">Business name</label><input id="business" placeholder="e.g. Sunrise Restaurant">
@@ -23,6 +34,16 @@
 <script>
 const $=id=>document.getElementById(id);
 const portfolio='https://productiondreamclub-dev.github.io/webnexa-website/portfolio.html';
+const leads=[
+{name:'Indian Restaurants',business:'Indian Restaurants',city:'Nagpur',phone:'919422123320',template:'restaurant'},
+{name:'LaRouge',business:'LaRouge – Designer Boutique',city:'Thane',phone:'919324352410',template:'retail'},
+{name:'Prarambh Coaching Institutes',business:'Prarambh Coaching Institutes',city:'Solapur',phone:'919730038787',template:'institute'},
+{name:'Property Market India',business:'Property Market India',city:'Pune',phone:'917767888881',template:'intro'},
+{name:'Phoenix Innovative Healthcare Manufacturers',business:'Phoenix Innovative Healthcare Manufacturers',city:'Navi Mumbai',phone:'912261075501',template:'intro'},
+{name:'Navkar Travels Pvt Ltd',business:'Navkar Travels Pvt Ltd',city:'Mumbai',phone:'919167245198',template:'intro'},
+{name:'JazaBella Design Studio',business:'JazaBella Design Studio',city:'Pune',phone:'919657142020',template:'retail'}
+];
+$('savedLead').addEventListener('change',()=>{const i=$('savedLead').value;if(i==='')return;const l=leads[Number(i)];$('name').value=l.name;$('business').value=l.business;$('city').value=l.city;$('phone').value=l.phone;$('template').value=l.template;build();$('status').textContent='Lead loaded. Verify details and message before contacting.'});
 const templates={
 intro:'Namaskar {{name}},\n\nMi WEBNEXA Digital Studio kadun sampark करत आहे. {{business}} साठी professional, mobile-friendly website तयार करण्यात आम्ही मदत करू शकतो.\n\nStarter Website Package ₹1,500 पासून सुरू आहे.\nPortfolio: '+portfolio+'\n\nआपल्याला website demo पाहण्यात रस आहे का?\n\nWEBNEXA Digital Studio\n+91 93726 89701',
 restaurant:'Namaskar {{name}},\n\nआपल्या {{business}} या restaurant/hotel साठी menu, photo gallery, location आणि WhatsApp enquiry असलेली professional website तयार करता येईल.\n\nStarter package ₹1,500 पासून.\nPortfolio: '+portfolio+'\n\nआपल्याला अधिक माहिती हवी आहे का?\nWEBNEXA Digital Studio | +91 93726 89701',
