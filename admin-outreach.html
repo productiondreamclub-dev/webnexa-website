@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Outreach Panel | WEBNEXA</title>
+<style>
+:root{--gold:#d6a84b;--bg:#080808;--panel:#151515;--muted:#aaa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7f7;font:15px Arial,sans-serif;line-height:1.55}.wrap{max-width:900px;width:92%;margin:35px auto}.brand{color:var(--gold);font-weight:900;letter-spacing:2px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #45351b;padding-bottom:18px}.panel{background:var(--panel);border:1px solid #45351b;border-radius:14px;padding:22px;margin-top:20px}h1{font-size:clamp(27px,5vw,38px);margin:8px 0}h2{font-size:20px;margin-top:0;color:var(--gold)}label{display:block;margin:12px 0 5px;color:#ddd}input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #555;background:#0d0d0d;color:white;font:inherit}textarea{min-height:150px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.btn{border:0;border-radius:8px;padding:12px 17px;background:var(--gold);color:#111;font-weight:700;cursor:pointer}.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.hint,.notice{font-size:13px;color:var(--muted)}.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#211b10;margin-top:15px}.status{color:#bde6bd;font-size:13px;margin-top:10px}@media(max-width:600px){.grid{grid-template-columns:1fr}.wrap{margin:20px auto}.panel{padding:16px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">WEBNEXA DIGITAL STUDIO</div><h1>Admin Outreach Panel</h1><div class="hint">Personalised WhatsApp enquiry outreach</div></div><a class="btn secondary" href="index.html">View Website</a></header>
+<section class="panel"><h2>1. Customer details</h2>
+<div class="grid"><div><label for="name">Customer name *</label><input id="name" placeholder="e.g. Rahul" autocomplete="off"></div><div><label for="phone">WhatsApp number with country code *</label><input id="phone" inputmode="tel" placeholder="e.g. 919876543210"></div></div>
+<label for="business">Business name</label><input id="business" placeholder="e.g. Sunrise Restaurant">
+<div class="grid"><div><label for="city">City</label><input id="city" placeholder="e.g. Pune"></div><div><label for="template">Message template</label><select id="template"><option value="intro">Website introduction</option><option value="restaurant">Restaurant / Hotel</option><option value="retail">Boutique / Retail</option><option value="institute">Coaching / Institute</option><option value="followup">Follow-up</option><option value="custom">Write my own message</option></select></div></div>
+<label for="message">WhatsApp message (editable)</label><textarea id="message"></textarea>
+<div class="actions"><button class="btn" id="send" type="button">Open WhatsApp Message</button><button class="btn secondary" id="copy" type="button">Copy Message</button><button class="btn secondary" id="clear" type="button">Clear Form</button></div>
+<div id="status" class="status" aria-live="polite"></div>
+<div class="notice"><b>Important:</b> This panel opens WhatsApp with a pre-filled message. You must review and press Send in WhatsApp. It does not send messages automatically, collect customer data on a server, or bypass WhatsApp consent and messaging rules.</div>
+</section>
+<section class="panel"><h2>2. Outreach checklist</h2><ul><li>Contact only relevant business prospects.</li><li>Use publicly listed business contact details and respect opt-outs.</li><li>Personalise the message before opening WhatsApp.</li><li>Do not send bulk unsolicited messages.</li></ul><p class="hint">This is a static GitHub Pages tool. Anyone who knows this page URL may open it. Do not enter confidential customer information. It has no secure admin login or shared CRM database.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const portfolio='https://productiondreamclub-dev.github.io/webnexa-website/portfolio.html';
+const templates={
+intro:'Namaskar {{name}},\n\nMi WEBNEXA Digital Studio kadun sampark करत आहे. {{business}} साठी professional, mobile-friendly website तयार करण्यात आम्ही मदत करू शकतो.\n\nStarter Website Package ₹1,500 पासून सुरू आहे.\nPortfolio: '+portfolio+'\n\nआपल्याला website demo पाहण्यात रस आहे का?\n\nWEBNEXA Digital Studio\n+91 93726 89701',
+restaurant:'Namaskar {{name}},\n\nआपल्या {{business}} या restaurant/hotel साठी menu, photo gallery, location आणि WhatsApp enquiry असलेली professional website तयार करता येईल.\n\nStarter package ₹1,500 पासून.\nPortfolio: '+portfolio+'\n\nआपल्याला अधिक माहिती हवी आहे का?\nWEBNEXA Digital Studio | +91 93726 89701',
+retail:'Namaskar {{name}},\n\n{{business}} साठी products, collections, gallery आणि direct WhatsApp enquiry असलेली आकर्षक mobile-friendly website तयार करू शकतो.\n\nStarter package ₹1,500 पासून.\nPortfolio: '+portfolio+'\n\nआपल्याला demo पाहायचा आहे का?\nWEBNEXA Digital Studio | +91 93726 89701',
+institute:'Namaskar {{name}},\n\n{{business}} साठी courses, batches, faculty आणि admission enquiry माहिती दाखवणारी professional website तयार करू शकतो.\n\nStarter package ₹1,500 पासून.\nPortfolio: '+portfolio+'\n\nआपल्याला demo पाहण्यात रस आहे का?\nWEBNEXA Digital Studio | +91 93726 89701',
+followup:'Namaskar {{name}},\n\n{{business}} साठी website बाबत मी यापूर्वी संपर्क केला होता. आपल्याला अजूनही website तयार करण्याबाबत माहिती किंवा demo हवा असल्यास कळवा.\n\nPortfolio: '+portfolio+'\nWEBNEXA Digital Studio | +91 93726 89701',
+custom:'Namaskar {{name}},\n\n{{business}}\n\nआपल्या व्यवसायासाठी website तयार करण्याबाबत चर्चा करायची आहे.\n\nPortfolio: '+portfolio+'\nWEBNEXA Digital Studio | +91 93726 89701'
+};
+function build(){let n=$('name').value.trim()||'Customer',b=$('business').value.trim()||'आपला व्यवसाय';$('message').value=templates[$('template').value].replaceAll('{{name}}',n).replaceAll('{{business}}',b)}
+$('template').addEventListener('change',build);$('name').addEventListener('input',build);$('business').addEventListener('input',build);build();
+$('send').addEventListener('click',()=>{let p=$('phone').value.replace(/[^0-9]/g,'');if(p.length<10||p.length>15){$('status').textContent='कृपया country code सहित योग्य WhatsApp नंबर भरा.';return}if(!$('name').value.trim()){$('status').textContent='कृपया ग्राहकाचे नाव भरा.';return}let url='https://wa.me/'+p+'?text='+encodeURIComponent($('message').value);window.open(url,'_blank','noopener,noreferrer');$('status').textContent='WhatsApp उघडले आहे. मेसेज तपासून Send दाबा.'});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('message').value);$('status').textContent='Message copied.'}catch(e){$('message').select();document.execCommand('copy');$('status').textContent='Message copied.'}});
+$('clear').addEventListener('click',()=>{['name','phone','business','city'].forEach(id=>$(id).value='');$('template').value='intro';build();$('status').textContent='Form cleared.'});
+</script></body></html>
